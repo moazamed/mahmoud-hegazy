@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Gallery</title>
+<style>
+    :root {
+        --primary: #2563eb;
+        --secondary: #60a5fa;
+        --accent: #fbbf24;
+        --bg: #f9fafb;
+        --card: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        transition: all 0.3s ease;
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Video grid */
+    .video-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 40px auto;
+    }
+
+    .video-wrapper {
+        text-align: center;
+    }
+
+    video {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        background: var(--card);
+        transition: transform 0.3s ease;
+    }
+
+    video:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 28px rgba(37, 99, 235, 0.15);
+    }
+
+    .video-caption {
+        margin-top: 10px;
+        font-size: 1rem;
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background: var(--card);
+        margin: auto;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 90%;
+        max-height: 90%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: var(--shadow);
+    }
+
+    .modal-video {
+        width: 100%;
+        max-width: 800px;
+        height: auto;
+        border-radius: 8px;
+        
+    }
+
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 25px;
+        color: #fff;
+        font-size: 35px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .video-container {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        video {
+            max-width: 100%;
+        }
+
+        .modal-content {
+            max-width: 95%;
+            max-height: 95%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="video-container">
+    <div class="video-wrapper">
+        <video data-src="videos/NUMBER 1.mp4">
+            <source src="videos/NUMBER 1.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">Lesson 1 & 2</p>
+    </div>
+    <div class="video-wrapper">
+        <video data-src="videos/NUMBER 2.mp4">
+            <source src="videos/NUMBER 2.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">Lesson 3 & 4</p>
+    </div>
+    <div class="video-wrapper">
+        <video data-src="videos/NUMBER 3.mp4">
+            <source src="videos/NUMBER 3.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">Lesson 5 & 6</p>
+    </div>
+    <div class="video-wrapper">
+        <video data-src="videos/NUMBER 4.mp4">
+            <source src="videos/NUMBER 4.mp4" type="video/mp4">
+        </video>
+        <p class="video-caption">Lesson 7 & 8</p>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="videoModal" class="modal">
+    <span class="close">&times;</span>
+    <div class="modal-content">
+        <video id="modalVideo" controls class="modal-video">
+            <source id="modalSource" src="" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('videoModal');
+const modalVideo = document.getElementById('modalVideo');
+const modalSource = document.getElementById('modalSource');
+const closeBtn = document.querySelector('.close');
+
+document.querySelectorAll('.video-wrapper video').forEach(video => {
+    video.addEventListener('click', function() {
+        const src = this.getAttribute('data-src');
+        modalSource.src = src;
+        modalVideo.load();
+        modal.style.display = 'flex';
+    });
+});
+
+closeBtn.addEventListener('click', function() {
+    modal.style.display = 'none';
+    modalVideo.pause();
+});
+
+window.addEventListener('click', function(event) {
+    if (event.target === modal) {
+        modal.style.display = 'none';
+        modalVideo.pause();
+    }
+});
+</script>
+
+</body>
+</html>

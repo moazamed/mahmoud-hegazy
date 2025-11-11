@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Educational Platform</title>
+  <style>
+    :root {
+      --primary: #2b6cb0;
+      --secondary: #60a5fa;
+      --background: #f3f4f6;
+      --text-dark: #1e293b;
+      --white: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 0.8rem;
+      width: 100%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+    }
+
+    .link {
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .link a {
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #signup-form {
+      display: none;
+    }
+
+    .error {
+      color: red;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Login Form -->
+    <div id="login-form">
+      <h1>Welcome Back</h1>
+      <p>Login to access your educational platform</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter your username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <div class="link">
+        <p>Don't have an account? <a onclick="toggleForm('signup')">Sign up</a></p>
+      </div>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signup-form">
+      <h1>Create Account</h1>
+      <p>Join the educational platform today</p>
+
+      <form id="signupForm">
+
+        <div class="input-group">
+          <label for="new-username">Username</label>
+          <input id="new-username" type="text" placeholder="Choose a username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Phone Number (must start with 01)</label>
+          <input id="phone" type="tel" maxlength="11" placeholder="01xxxxxxxxx" required pattern="01[0-9]{9}" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        </div>
+
+        <div class="input-group">
+          <label for="grade">Choose Your Grade</label>
+          <select id="grade" required>
+            <option value="">Select your grade</option>
+            <option value="Grade 4">Grade 4</option>
+            <option value="Grade 5">Grade 5</option>
+            <option value="Grade 6">Grade 6</option>
+            <option value="Prep 1">Prep 1</option>
+            <option value="Prep 2">Prep 2</option>
+            <option value="Prep 3">Prep 3</option>
+            <option value="Sec 1">Sec 1</option>
+            <option value="Sec 2">Sec 2</option>
+            <option value="Sec 3">Sec 3</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="new-password">Password</label>
+          <input id="new-password" type="password" placeholder="Create a password" required>
+          <div id="password-error" class="error"></div>
+        </div>
+
+        <button type="submit" class="btn">Sign Up</button>
+
+      </form>
+
+      <div class="link">
+        <p>Already have an account? <a onclick="toggleForm('login')">Login</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleForm(form) {
+      document.getElementById('login-form').style.display = form === 'signup' ? 'none' : 'block';
+      document.getElementById('signup-form').style.display = form === 'signup' ? 'block' : 'none';
+    }
+
+    // Sign Up
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('new-username').value.trim();
+      const password = document.getElementById('new-password').value;
+      const email = document.getElementById('email').value.trim();
+      const grade = document.getElementById('grade').value;
+      const phone = document.getElementById('phone').value.trim();
+      const passwordError = document.getElementById('password-error');
+
+      // Password rule
+      if (password.length < 8) {
+        passwordError.textContent = "Password must be at least 8 characters.";
+        return;
+      } else {
+        passwordError.textContent = "";
+      }
+
+      // Phone validation (must start with 01 and be 11 digits)
+      if (!/^01[0-9]{9}$/.test(phone)) {
+        alert("Phone number must be 11 digits and start with 01.");
+        return;
+      }
+
+      // Save data to localStorage
+      localStorage.setItem('username', username);
+      localStorage.setItem('password', password);
+      localStorage.setItem('email', email);
+      localStorage.setItem('grade', grade);
+      localStorage.setItem('phone', phone);
+
+      alert('Account created successfully!');
+      window.location.href = "index.html";
+    });
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (username === localStorage.getItem('username') &&
+          password === localStorage.getItem('password')) {
+        alert('Login successful!');
+        window.location.href = "index.html";
+      } else {
+        alert("Invalid username or password.");
+      }
+    });
+  </script>
+</body>
+</html>

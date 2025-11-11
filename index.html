@@ -1,0 +1,383 @@
+<!DOCTYPE html>  
+<html lang="en" dir="ltr">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Mr mahmoud hegazy</title>  
+  <style>  
+    /* ---------- THEME COLORS ---------- */  
+    :root {  
+      --primary: #2563eb;  
+      --secondary: #60a5fa;  
+      --accent: #fbbf24;  
+      --bg: #f9fafb;  
+      --card: #ffffff;  
+      --text: #1e293b;  
+      --muted: #64748b;  
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);  
+    }  
+ 
+    * {  
+      box-sizing: border-box;  
+      margin: 0;  
+      padding: 0;  
+      font-family: 'Poppins', sans-serif;  
+      transition: all 0.3s ease;  
+    }  
+ 
+    body {  
+      background-color: var(--bg);  
+      color: var(--text);  
+      overflow-x: hidden;  
+    }  
+ 
+    /* ---------- HEADER ---------- */  
+    header {  
+      background: linear-gradient(90deg, var(--primary), var(--secondary));  
+      color: #fff;  
+      padding: 15px 40px;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      flex-wrap: wrap;  
+      box-shadow: var(--shadow);  
+    }  
+ 
+    .logo-title {  
+      display: flex;  
+      align-items: center;  
+      gap: 15px;  
+    }  
+ 
+    .logo {  
+      height: 80px;  /* Increased from 50px to 80px for larger size */  
+      width: auto;  
+      border-radius: 8px;  
+    }  
+ 
+    header h1 {  
+      font-size: 24px;  
+      letter-spacing: 0.5px;  
+      margin: 0;  
+    }  
+ 
+    nav {  
+      display: flex;  
+      align-items: center;  
+    }  
+ 
+    nav a {  
+      color: #fff;  
+      text-decoration: none;  
+      margin: 0 12px;  
+      font-weight: 500;  
+      position: relative;  
+    }  
+ 
+    nav a::after {  
+      content: "";  
+      position: absolute;  
+      bottom: -4px;  
+      left: 0;  
+      width: 0%;  
+      height: 2px;  
+      background: #fff;  
+      transition: 0.3s;  
+    }  
+ 
+    nav a:hover::after {  
+      width: 100%;  
+    }  
+ 
+    .lang-switch {  
+      background: #fff;  
+      color: var(--primary);  
+      border: none;  
+      border-radius: 8px;  
+      padding: 6px 12px;  
+      margin-left: 10px;  
+      font-weight: 600;  
+      cursor: pointer;  
+      box-shadow: var(--shadow);  
+    }  
+ 
+    .lang-switch:hover {  
+      background: var(--accent);  
+      color: #fff;  
+    }  
+ 
+    /* ---------- SECOND TERM HEADING ---------- */  
+    .second-term {  
+      text-align: center;  
+      font-size: 36px;  
+      font-weight: 700;  
+      color: var(--primary);  
+      margin: 40px 0;  
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);  
+      animation: fadeIn 1s ease-in-out;  
+    }  
+ 
+    @keyframes fadeIn {  
+      from { opacity: 0; transform: translateY(-20px); }  
+      to { opacity: 1; transform: translateY(0); }  
+    }  
+ 
+    /* ---------- HERO SECTION ---------- */  
+    .hero {  
+      position: relative;  
+      text-align: center;  
+      padding: 100px 20px;  
+      background: linear-gradient(135deg, rgba(37,99,235,0.9), rgba(96,165,250,0.9)),  
+                  url('education-banner.jpg') center/cover no-repeat;  
+      color: #fff;  
+    }  
+ 
+    .hero-content {  
+      position: relative;  
+      z-index: 2;  
+      max-width: 700px;  
+      margin: auto;  
+    }  
+ 
+    .hero h2 {  
+      font-size: 42px;  
+      margin-bottom: 15px;  
+      font-weight: 700;  
+    }  
+ 
+    .hero p {  
+      font-size: 18px;  
+      color: #e0f2fe;  
+    }  
+ 
+    /* ---------- GRADES SECTION ---------- */  
+    .grades {  
+      display: grid;  
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  
+      gap: 25px;  
+      padding: 60px 40px;  
+      max-width: 1100px;  
+      margin: auto;  
+    }  
+ 
+    .grade-card {  
+      background: var(--card);  
+      border-radius: 16px;  
+      text-align: center;  
+      padding: 30px 20px;  
+      box-shadow: var(--shadow);  
+      cursor: pointer;  
+      transition: opacity 0.4s ease, transform 0.3s ease; 
+    }  
+ 
+    .grade-card:hover {  
+      transform: translateY(-8px);  
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.15);  
+    }  
+ 
+    .grade-card h3 {  
+      font-size: 22px;  
+      color: var(--primary);  
+      margin-bottom: 10px;  
+    }  
+ 
+    .grade-card p {  
+      color: var(--muted);  
+      font-size: 15px;  
+    }  
+ 
+    .grade-card a {  
+      display: block;  
+      text-decoration: none;  
+      font-weight: 600;  
+      color: var(--primary);  
+      margin-bottom: 8px;  
+      font-size: 18px;  
+    }  
+ 
+    .grade-card a:hover {  
+      color: var(--accent);  
+    }  
+ 
+    /* ---------- ABOUT SECTION ---------- */  
+    #about {  
+      background: #fff;  
+      box-shadow: var(--shadow);  
+      border-radius: 12px;  
+      max-width: 950px;  
+      margin: 60px auto;  
+      padding: 40px 25px;  
+      line-height: 1.7;  
+    }  
+ 
+    #about h2 {  
+      color: var(--primary);  
+      margin-bottom: 15px;  
+      text-align: center;  
+    }  
+ 
+    /* ---------- CONTACT SECTION ---------- */  
+    #contact {  
+      background: linear-gradient(135deg, var(--secondary), var(--primary));  
+      color: #fff;  
+      max-width: 950px;  
+      margin: 60px auto;  
+      padding: 40px 25px;  
+      border-radius: 12px;  
+      text-align: center;  
+      box-shadow: var(--shadow);  
+    }  
+ 
+    #contact h2 {  
+      margin-bottom: 15px;  
+    }  
+ 
+    #contact p {  
+      margin: 8px 0;  
+      font-size: 16px;  
+    }  
+ 
+    /* ---------- FOOTER ---------- */  
+    footer {  
+      background-color: #1e293b;  
+      color: #cbd5e1;  
+      text-align: center;  
+      padding: 25px;  
+      font-size: 15px;  
+    }  
+ 
+    footer a {  
+      color: var(--secondary);  
+      text-decoration: none;  
+      font-weight: 600;  
+    }  
+ 
+    footer a:hover {  
+      color: var(--accent);  
+    }  
+ 
+    /* ---------- RESPONSIVE ---------- */  
+    @media (max-width: 600px) {  
+      header {  
+        flex-direction: column;  
+        gap: 10px;  
+        text-align: center;  
+      }  
+ 
+      .logo-title {  
+        justify-content: center;  
+      }  
+ 
+      .logo {  
+        height: 60px;  /* Slightly smaller on mobile for better fit */  
+      }  
+ 
+      .hero h2 { font-size: 30px; }  
+      .hero p { font-size: 16px; }  
+      .second-term { font-size: 28px; }  
+    }  
+  </style>  
+ 
+  <!-- Show only user's grade --> 
+  <script> 
+    window.onload = function () { 
+      const savedGrade = localStorage.getItem('grade'); 
+      const gradeCards = document.querySelectorAll('.grade-card'); 
+ 
+      if (savedGrade) { 
+        gradeCards.forEach(card => { 
+          const gradeText = card.textContent.trim(); 
+          if (!gradeText.includes(savedGrade)) { 
+            card.style.display = 'none'; 
+          } else { 
+            card.style.display = 'block'; 
+          } 
+        }); 
+      } 
+    }; 
+  </script> 
+</head>  
+ 
+<body>  
+  <header>  
+    <div class="logo-title">  
+    
+      <img src="photos\Screenshot 2025-11-11 032034.png" alt="Logo" class="logo">    
+    </div>  
+    <nav>  
+      <a href="#">Home</a>  
+      <a href="#about">About</a>  
+      <a href="#contact">Contact</a>  
+      <!-- ✅ FIXED LOGIN BUTTON -->
+      <a href="platform.html">Login</a>  
+    </nav>  
+  </header>  
+ 
+  <h1 class="second-term">Second Term</h1> 
+ 
+  <section class="hero">  
+    <div class="hero-content">  
+      <h2 id="hero-title">Learn English with Confidence</h2>  
+      <p id="hero-text">Interactive lessons, videos, and quizzes for Grades 4–12.</p>  
+    </div>  
+  </section>  
+ 
+  <section class="grades" id="grades">  
+    <div class="grade-card"> 
+      <a href="Grade 4.html">Grade 4</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="Grade 5.html">Grade 5</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="Grade 6.html">Grade 6</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="Prep 1.html">Prep 1</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="Prep 2.html">Prep 2</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="Prep 3.html">Prep 3</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="Sec 1.html">Sec 1</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="sec 2 .html">Sec 2</a>  
+      <p>Start your English journey</p>  
+    </div>  
+    <div class="grade-card"> 
+      <a href="sec 3 .html">Sec 3</a>  
+      <p>Start your English journey</p>  
+    </div>  
+  </section>  
+ 
+  <section id="about">  
+    <h2>About the Platform</h2>  
+    <p>  
+      Our English Learning Platform offers interactive lessons, videos, and quizzes designed for students from Grade 4 to Grade 10.  
+      We help learners improve grammar, vocabulary, and reading comprehension in a fun and structured way.  
+      Learn at your own pace and grow your English skills confidently!  
+    </p>  
+  </section>  
+ 
+  <section id="contact">  
+    <h2>Contact Us</h2>  
+    <p>📧 Email: support@englishlearning.com</p>  
+    <p>📞 Phone: +20 1112970189</p>  
+  </section>  
+ 
+  <footer>  
+    <p>© 2026 English Learning Platform |</p>  
+  </footer>  
+</body>  
+</html>
